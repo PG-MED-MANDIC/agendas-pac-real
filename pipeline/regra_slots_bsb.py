@@ -1,8 +1,8 @@
 """REGRA TEMPORARIA de slots para Brasilia (BSB) -- ver REGRA_TEMPORARIA_SLOTS_BRASILIA.md.
 
 Independente da regra de Campinas (regra_slots_cps.py). Por cima da view do RDS
-(checklist_real.json): muda so os slots REGULARES; buffer e extras do Raul seguem
-somando. Desligar: "ativa": false em regras_slots_bsb.json. Quando o Raul atualizar
+(checklist_real.json): so slots REGULARES (30/11/2026): buffer e extras do Raul NAO entram
+("considerar_buffer_extra": false). Desligar: "ativa": false em regras_slots_bsb.json. Quando o Raul atualizar
 a view, desligar e apagar este modulo.
 """
 from __future__ import annotations
@@ -52,11 +52,16 @@ def aplicar(linhas: list[dict], warnings: list[str]) -> list[dict]:
             saida.append(r)
             continue
         reg = regulares_novos(r, cfg)
+        so_reg = not cfg.get("considerar_buffer_extra", True)
         if reg is None:
-            saida.append(r)
-            continue
+            if not so_reg:
+                saida.append(r)
+                continue
+            # SO REGULARES (30/11/2026): linha sem regra propria fica com os regulares do Raul, sem buffer/extra
+            reg = int(r.get("reg_reais") or 0)
         novo = dict(r)
-        novo["total_real"] = reg + int(r.get("buf_reais") or 0) + int(r.get("extras_cj") or 0)
+        extra = 0 if so_reg else int(r.get("buf_reais") or 0) + int(r.get("extras_cj") or 0)
+        novo["total_real"] = reg + extra
         n += 1
         antes += int(r.get("total_real") or 0)
         depois += novo["total_real"]

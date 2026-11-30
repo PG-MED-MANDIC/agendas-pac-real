@@ -27,3 +27,15 @@ SP **8.793 -> 10.851 (+23%)**, 381 práticas ajustadas. Derm +914, Endo +18, Oft
 - **M12 (45 min) e M16 (90 min): "a confirmar" no HTML** — aplicados como está; reconfirmar com a coordenação.
 - Turmas B inferidas pela ConsultaJá; confirmar com a coordenação, principalmente Derm T17–T24 e Cirúrgica T02.
 - Endocrinologia T2/T3/T4/T6/T7/T8: se a coordenação mandar a regra, incluir (estudo antigo previa +191).
+
+
+## Atualização 30/11/2026 — SÓ ALUNOS REGULARES (buffer e extra do Raul NÃO entram)
+
+Decisão do usuário: a capacidade de SP passa a ser somente os slots **regulares**. Não lemos mais o buffer (`buf_reais`) nem os extras do ConsultaJá (`extras_cj`) da view do Raul — vale para CPS, BSB e SP.
+
+- **Como funciona:** chave `"considerar_buffer_extra": false` no `pipeline/regras_slots_sp.json`. `total_real` = regulares pela nossa regra (sem somar buffer/extra). Linhas de SP sem regra própria passam a usar os regulares do Raul (`reg_reais`), também sem buffer/extra.
+- **Voltar ao comportamento anterior (regulares + buffer + extras):** mudar para `true` (ou apagar a chave) e rodar o Actions.
+- **Alcance:** só práticas a partir de `a_partir_de` (SP); antes disso o histórico segue como estava. Outras unidades (ex.: ONL, que não tem regra) NÃO foram alteradas.
+- **Efeito medido (RDS de 27/11, práticas de 23/11 em diante):** 8.830 -> 8.963 slots.
+- **Exemplo:** Dermatologia SP T10, M14 (26/11): 21 regulares + 3 buffer = 24 antes; agora 21.
+- Backup antes da mudança: tag `backup-antes-so-regulares-20261130`.

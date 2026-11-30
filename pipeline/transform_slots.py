@@ -215,6 +215,9 @@ def _slots_do_rds(json_path: Path, df_consultaja: pd.DataFrame, warnings: list[s
     # REGRA TEMPORARIA Sao Paulo (desligar: "ativa": false em regras_slots_sp.json)
     from regra_slots_sp import aplicar as _regra_sp
     linhas = _regra_sp(linhas, warnings)
+    # REGRA GERAL (sem buffer/extra em tudo + Derm procedimento = 12) -- desligar: "ativa": false em regras_slots_geral.json
+    from regra_slots_geral import aplicar as _regra_geral
+    linhas = _regra_geral(linhas, warnings)
 
     for r in linhas:
         data_iso = str(r.get("data_pratica") or "")[:10]

@@ -62,3 +62,15 @@ Sem a exceção de 30 min do M9 que existe só em Campinas (T06/T08): em BSB o M
 2. Endo: o HTML dá "original 60 min", mas o RDS tem 90 min; aplicado 60 min conforme o HTML.
 3. A janela da Derm (10h–18h) vem do ConsultaJá, não do HTML.
 4. Buffer/extras continuam somando por cima da grade.
+
+
+## Atualização 30/11/2026 — SÓ ALUNOS REGULARES (buffer e extra do Raul NÃO entram)
+
+Decisão do usuário: a capacidade de BSB passa a ser somente os slots **regulares**. Não lemos mais o buffer (`buf_reais`) nem os extras do ConsultaJá (`extras_cj`) da view do Raul — vale para CPS, BSB e SP.
+
+- **Como funciona:** chave `"considerar_buffer_extra": false` no `pipeline/regras_slots_bsb.json`. `total_real` = regulares pela nossa regra (sem somar buffer/extra). Linhas de BSB sem regra própria passam a usar os regulares do Raul (`reg_reais`), também sem buffer/extra.
+- **Voltar ao comportamento anterior (regulares + buffer + extras):** mudar para `true` (ou apagar a chave) e rodar o Actions.
+- **Alcance:** só práticas a partir de `a_partir_de` (BSB); antes disso o histórico segue como estava. Outras unidades (ex.: ONL, que não tem regra) NÃO foram alteradas.
+- **Efeito medido (RDS de 27/11, práticas de 23/11 em diante):** 1.339 -> 1.602 slots.
+- **Exemplo:** Dermatologia SP T10, M14 (26/11): 21 regulares + 3 buffer = 24 antes; agora 21.
+- Backup antes da mudança: tag `backup-antes-so-regulares-20261130`.

@@ -1,5 +1,6 @@
 {
   "ativa": true,
+  "considerar_buffer_extra": false,
   "descricao": "REGRA TEMPORARIA de slots so para Campinas (CPS). Vale ate o Raul atualizar a view do RDS. Detalhes: REGRA_TEMPORARIA_SLOTS_CAMPINAS.md",
   "unidade": "CPS",
   "a_partir_de": "2026-11-23",

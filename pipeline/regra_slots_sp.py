@@ -1,7 +1,7 @@
 """REGRA TEMPORARIA de slots para Sao Paulo (SP) -- ver REGRA_TEMPORARIA_SLOTS_SAO_PAULO.md.
 
 Independente das regras de Campinas e Brasilia. Por cima da view do RDS (checklist_real.json):
-muda so os slots REGULARES; buffer e extras do Raul seguem somando. Linhas sem regra no HTML
+so slots REGULARES (buffer e extras do Raul NAO entram, ver "considerar_buffer_extra"). Linhas sem regra no HTML
 (Derm One, Endo exceto T5, Psiquiatria T4/T6, Derm M1/M20) ficam como o Raul traz.
 Desligar: "ativa": false em regras_slots_sp.json. Quando o Raul atualizar a view, apagar este modulo.
 """
@@ -77,11 +77,16 @@ def aplicar(linhas: list[dict], warnings: list[str]) -> list[dict]:
             saida.append(r)
             continue
         reg = regulares_novos(r, cfg)
+        so_reg = not cfg.get("considerar_buffer_extra", True)
         if reg is None:
-            saida.append(r)
-            continue
+            if not so_reg:
+                saida.append(r)
+                continue
+            # SO REGULARES (30/11/2026): linha sem regra propria fica com os regulares do Raul, sem buffer/extra
+            reg = int(r.get("reg_reais") or 0)
         novo = dict(r)
-        novo["total_real"] = reg + int(r.get("buf_reais") or 0) + int(r.get("extras_cj") or 0)
+        extra = 0 if so_reg else int(r.get("buf_reais") or 0) + int(r.get("extras_cj") or 0)
+        novo["total_real"] = reg + extra
         n += 1
         antes += int(r.get("total_real") or 0)
         depois += novo["total_real"]

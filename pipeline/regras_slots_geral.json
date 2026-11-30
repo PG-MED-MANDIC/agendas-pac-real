@@ -1,0 +1,13 @@
+{
+  "ativa": true,
+  "descricao": "REGRA GERAL de slots (30/11/2026): (1) NENHUMA filial/curso le buffer nem extra do Raul; (2) Dermatologia em modulo de PROCEDIMENTO = 12 pacientes regulares/dia (12 slots; vaga acima disso e overbooking). Complementa regras_slots_cps/bsb/sp.json. Detalhes: REGRA_TEMPORARIA_SLOTS_GERAL.md",
+  "a_partir_de": "2026-11-23",
+  "sem_buffer_extra": true,
+  "unidades_ja_tratadas_pelas_regras_por_filial": ["CPS", "BSB", "SP"],
+  "dermatologia_procedimento": {
+    "turma_exclui": ["Cirurgica", "One"],
+    "modulos_procedimento": [3, 4, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "modulos_aula": [1, 2, 5, 6, 10, 11],
+    "regulares_por_dia": 12
+  }
+}

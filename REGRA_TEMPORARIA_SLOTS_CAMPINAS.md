@@ -68,3 +68,15 @@ Semana 23–28/11: 393 -> 317 slots (−76; Endo T01 61, Derm T09 86, Pediatria 
 4. "A confirmar" do HTML: Pediatria tarde, Psiquiatria horários, Derm M12 e M16.
 5. Janela da T10 (a maioria dos dias termina 18h; usado 19h).
 6. Dias em que o ConsultaJá tem mais agendados que vagas passam a aparecer >100% (roxo).
+
+
+## Atualização 30/11/2026 — SÓ ALUNOS REGULARES (buffer e extra do Raul NÃO entram)
+
+Decisão do usuário: a capacidade de CPS passa a ser somente os slots **regulares**. Não lemos mais o buffer (`buf_reais`) nem os extras do ConsultaJá (`extras_cj`) da view do Raul — vale para CPS, BSB e SP.
+
+- **Como funciona:** chave `"considerar_buffer_extra": false` no `pipeline/regras_slots_cps.json`. `total_real` = regulares pela nossa regra (sem somar buffer/extra). Linhas de CPS sem regra própria passam a usar os regulares do Raul (`reg_reais`), também sem buffer/extra.
+- **Voltar ao comportamento anterior (regulares + buffer + extras):** mudar para `true` (ou apagar a chave) e rodar o Actions.
+- **Alcance:** só práticas a partir de `a_partir_de` (CPS); antes disso o histórico segue como estava. Outras unidades (ex.: ONL, que não tem regra) NÃO foram alteradas.
+- **Efeito medido (RDS de 27/11, práticas de 23/11 em diante):** 2.985 -> 3.098 slots.
+- **Exemplo:** Dermatologia SP T10, M14 (26/11): 21 regulares + 3 buffer = 24 antes; agora 21.
+- Backup antes da mudança: tag `backup-antes-so-regulares-20261130`.
