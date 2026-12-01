@@ -136,7 +136,7 @@ def main() -> int:
     else:
         try:
             slots_warnings: list[str] = []
-            data["SLOTS"] = build_slots_hibrido(CHECKLIST_XLSX_PATH, CHECKLIST_REAL_PATH, df, warnings=slots_warnings)
+            data["SLOTS"] = build_slots_hibrido(CHECKLIST_XLSX_PATH, CHECKLIST_REAL_PATH, df, warnings=slots_warnings, regra_unica=True)
             slots_ok = True
         except Exception:
             report.append("  FALHOU: erro ao processar Slots. Detalhes:")

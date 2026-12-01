@@ -110,7 +110,7 @@ def _curso_lookup(df_consultaja: pd.DataFrame) -> dict[tuple[str, str, int], str
 
 
 def build_slots(
-    xlsx_path: Path, df_consultaja: pd.DataFrame, warnings: list[str] | None = None
+    xlsx_path: Path, df_consultaja: pd.DataFrame, warnings: list[str] | None = None, regra_unica: bool = False
 ) -> list[dict]:
     if warnings is None:
         warnings = []
@@ -118,6 +118,9 @@ def build_slots(
     curso_por_combo = _curso_lookup(df_consultaja)
     warned_turmas: set[str] = set()
     agg: dict[tuple[str, str, str, str], dict] = {}
+    import regra_slots_unica as _unica
+    # REGRA UNICA so vale para quem pede (regra_unica=True): agendas-pac-real e agendas_pgmed. coord_mandic_pgmed nao pede.
+    cfg_unica = _unica.carregar() if regra_unica else None
 
     with pd.ExcelFile(xlsx_path) as xls:
         sheet_names = [s for s in xls.sheet_names if s.startswith("Ocupação")]
@@ -173,6 +176,8 @@ def build_slots(
 
                 slots = _to_int(r[col["slots_previstos"]])
                 modulo = str(r[col["modulo"]] or "").strip() if col["modulo"] >= 0 else ""
+                if cfg_unica is not None:  # REGRA UNICA tambem no historico (planilha antiga)
+                    slots = _unica.slots_xlsx(cfg_unica, unidade_code, curso_raw, turma_num, modulo, data_iso, slots)
 
                 key = (unidade_full, data_iso, curso_final, str(turma_num))
                 if key not in agg:
@@ -196,7 +201,7 @@ def build_slots(
 # capacidade (decisão do usuário). Agendado/compareceu/falta/cancelado seguem
 # vindo da ConsultaJá (API) -- este módulo só fornece a capacidade.
 
-def _slots_do_rds(json_path: Path, df_consultaja: pd.DataFrame, warnings: list[str]):
+def _slots_do_rds(json_path: Path, df_consultaja: pd.DataFrame, warnings: list[str], regra_unica: bool = False):
     import json
 
     dados = json.loads(Path(json_path).read_text(encoding="utf-8"))
@@ -206,18 +211,24 @@ def _slots_do_rds(json_path: Path, df_consultaja: pd.DataFrame, warnings: list[s
     warned: set[str] = set()
     agg: dict[tuple[str, str, str, str], dict] = {}
 
-    # REGRA TEMPORARIA Campinas (desligar: "ativa": false em regras_slots_cps.json)
-    from regra_slots_cps import aplicar as _regra_cps
-    linhas = _regra_cps(dados.get("linhas", []), warnings)
-    # REGRA TEMPORARIA Brasilia (desligar: "ativa": false em regras_slots_bsb.json)
-    from regra_slots_bsb import aplicar as _regra_bsb
-    linhas = _regra_bsb(linhas, warnings)
-    # REGRA TEMPORARIA Sao Paulo (desligar: "ativa": false em regras_slots_sp.json)
-    from regra_slots_sp import aplicar as _regra_sp
-    linhas = _regra_sp(linhas, warnings)
-    # REGRA GERAL (sem buffer/extra em tudo + Derm procedimento = 12) -- desligar: "ativa": false em regras_slots_geral.json
-    from regra_slots_geral import aplicar as _regra_geral
-    linhas = _regra_geral(linhas, warnings)
+    # REGRA UNICA (01/12/2026, tabela "regras-agenda-sp_13 final"): todas as filiais, so regulares.
+    # Ativa => substitui as 4 regras abaixo. Desligar: "ativa": false em regras_slots_unica.json (as 4 voltam sozinhas).
+    import regra_slots_unica as _unica
+    if regra_unica and _unica.carregar() is not None:
+        linhas = _unica.aplicar(dados.get("linhas", []), warnings)
+    else:
+        # REGRA TEMPORARIA Campinas (desligar: "ativa": false em regras_slots_cps.json)
+        from regra_slots_cps import aplicar as _regra_cps
+        linhas = _regra_cps(dados.get("linhas", []), warnings)
+        # REGRA TEMPORARIA Brasilia (desligar: "ativa": false em regras_slots_bsb.json)
+        from regra_slots_bsb import aplicar as _regra_bsb
+        linhas = _regra_bsb(linhas, warnings)
+        # REGRA TEMPORARIA Sao Paulo (desligar: "ativa": false em regras_slots_sp.json)
+        from regra_slots_sp import aplicar as _regra_sp
+        linhas = _regra_sp(linhas, warnings)
+        # REGRA GERAL (sem buffer/extra em tudo + Derm procedimento = 12) -- desligar: "ativa": false em regras_slots_geral.json
+        from regra_slots_geral import aplicar as _regra_geral
+        linhas = _regra_geral(linhas, warnings)
 
     for r in linhas:
         data_iso = str(r.get("data_pratica") or "")[:10]
@@ -249,7 +260,8 @@ def _slots_do_rds(json_path: Path, df_consultaja: pd.DataFrame, warnings: list[s
 
 
 def build_slots_hibrido(
-    xlsx_path: Path | None, json_path: Path | None, df_consultaja: pd.DataFrame, warnings: list[str] | None = None
+    xlsx_path: Path | None, json_path: Path | None, df_consultaja: pd.DataFrame, warnings: list[str] | None = None,
+    regra_unica: bool = False,
 ) -> list[dict]:
     """RDS (slots reais) para as datas dentro da janela do JSON; xlsx (slots previstos)
     para as datas anteriores à janela. Sem JSON, comporta-se como `build_slots` (plano B)."""
@@ -257,12 +269,12 @@ def build_slots_hibrido(
         warnings = []
     antigos: list[dict] = []
     if xlsx_path is not None and Path(xlsx_path).exists():
-        antigos = build_slots(xlsx_path, df_consultaja, warnings=warnings)
+        antigos = build_slots(xlsx_path, df_consultaja, warnings=warnings, regra_unica=regra_unica)
     if json_path is None or not Path(json_path).exists():
         if not antigos:
             raise RuntimeError("Sem fonte de slots: nem checklist_real.json nem checklist-captacao.xlsx.")
         return antigos
-    ini, novos = _slots_do_rds(json_path, df_consultaja, warnings)
+    ini, novos = _slots_do_rds(json_path, df_consultaja, warnings, regra_unica=regra_unica)
     mantidos = [s for s in antigos if s["d"] < ini]
     warnings.append(f"Slots: {len(novos)} combinações do RDS (a partir de {ini}) + {len(mantidos)} do xlsx (antes dessa data).")
     saida = mantidos + list(novos.values())

@@ -1,0 +1,30 @@
+{
+  "ativa": true,
+  "descricao": "REGRA UNICA de slots (01/12/2026), tabela 'regras-agenda-sp_13 final'. Vale para TODAS as filiais e TODO o historico. Quando ativa, SUBSTITUI as regras por filial (cps/bsb/sp) e a regra geral (esses 4 JSON ficam intactos e voltam a valer sozinhos se esta for desligada). So regulares: buffer e extra NUNCA entram. Detalhes: REGRA_TEMPORARIA_SLOTS_UNICA.md",
+  "a_partir_de": "2000-01-01",
+  "unidades_com_regra": ["SP", "CPS", "BSB"],
+  "_unidades": "ONL fora por padrao (usuario vai conferir). Para incluir, acrescente \"ONL\" em unidades_com_regra. Unidade fora da lista: RDS = regulares do Raul (sem buffer/extra); planilha antiga = como esta.",
+  "clinicas": {
+    "dermatologia cirurgica": 21,
+    "endocrinologia": 18,
+    "neuropediatria": 13,
+    "nutrologia": 9,
+    "oftalmologia": 28,
+    "pediatria": 18,
+    "psiquiatria": 18,
+    "psiquiatria infantil": 18,
+    "tricologia": 18
+  },
+  "clinicas_por_unidade_e_turma": {
+    "SP": { "psiquiatria": { "3": 35 } }
+  },
+  "sem_regra_cursos": ["dermatologia one"],
+  "dermatologia": {
+    "_nota": "curso exatamente 'Dermatologia' (Cirurgica e One tratadas acima). Pacientes regulares/dia por modulo; M1 e M20 sem regra (ficam com regulares do Raul).",
+    "regulares_por_modulo": {
+      "2": 36, "3": 12, "4": 36, "5": 12, "6": 36, "7": 24, "8": 12, "9": 36, "10": 12,
+      "11": 24, "12": 24, "13": 18, "14": 12, "15": 12, "16": 12, "17": 18, "18": 12, "19": 12
+    },
+    "sem_regra_modulos": [1, 20]
+  }
+}
