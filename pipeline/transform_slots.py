@@ -119,6 +119,7 @@ def build_slots(
     warned_turmas: set[str] = set()
     agg: dict[tuple[str, str, str, str], dict] = {}
     import regra_slots_unica as _unica
+    import regra_slots_cps as _cps
     # REGRA UNICA so vale para quem pede (regra_unica=True): agendas-pac-real e agendas_pgmed. coord_mandic_pgmed nao pede.
     cfg_unica = _unica.carregar() if regra_unica else None
 
@@ -176,8 +177,10 @@ def build_slots(
 
                 slots = _to_int(r[col["slots_previstos"]])
                 modulo = str(r[col["modulo"]] or "").strip() if col["modulo"] >= 0 else ""
-                if cfg_unica is not None:  # REGRA UNICA tambem no historico (planilha antiga)
+                if cfg_unica is not None:  # REGRA UNICA (SP/BSB) tambem no historico (planilha antiga)
                     slots = _unica.slots_xlsx(cfg_unica, unidade_code, curso_raw, turma_num, modulo, data_iso, slots)
+                    # CAMPINAS: regra propria (regras_slots_cps.json) no historico da planilha
+                    slots = _cps.slots_xlsx(unidade_code, curso_raw, turma_full, modulo, data_iso, slots)
 
                 key = (unidade_full, data_iso, curso_final, str(turma_num))
                 if key not in agg:
@@ -216,6 +219,9 @@ def _slots_do_rds(json_path: Path, df_consultaja: pd.DataFrame, warnings: list[s
     import regra_slots_unica as _unica
     if regra_unica and _unica.carregar() is not None:
         linhas = _unica.aplicar(dados.get("linhas", []), warnings)
+        # CAMPINAS tem regra propria (tabela regras_agenda_cps_v3_4 final): sobrescreve so as linhas de CPS
+        from regra_slots_cps import aplicar as _regra_cps_unica
+        linhas = _regra_cps_unica(linhas, warnings)
     else:
         # REGRA TEMPORARIA Campinas (desligar: "ativa": false em regras_slots_cps.json)
         from regra_slots_cps import aplicar as _regra_cps

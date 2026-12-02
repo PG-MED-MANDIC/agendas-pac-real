@@ -77,3 +77,15 @@ def aplicar(linhas: list[dict], warnings: list[str]) -> list[dict]:
         f"{antes} -> {depois} slots. Desligar quando o RDS do Raul for atualizado."
     )
     return saida
+
+
+def slots_xlsx(unidade_code: str, curso: str, turma_full: str, modulo: str, data_iso: str, slots: int) -> int:
+    """Historico (planilha antiga): slots de uma linha de CPS pela regra de Campinas.
+    Linha de outra unidade, regra desligada ou sem regra propria -> mantem os slots da planilha."""
+    if unidade_code != "CPS":
+        return slots
+    cfg = _carregar()
+    if cfg is None or data_iso < (cfg.get("a_partir_de") or ""):
+        return slots
+    reg = regulares_novos({"especialidade": curso, "turma": turma_full, "modulo": modulo}, cfg)
+    return slots if reg is None else reg

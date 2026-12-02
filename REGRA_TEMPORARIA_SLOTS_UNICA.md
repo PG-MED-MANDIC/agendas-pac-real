@@ -24,3 +24,18 @@ Vale **somente** em **agendas-pac-real** e **agendas_pgmed**. O **coord_mandic_p
 - agendas_pgmed: `pipeline/fonte_rds.py` aplica a regra única no RDS e nas linhas da planilha antes do RDS (previstos = total, overbooking = 0); início do RDS vem da janela do json (anda 1 mês por mês), não mais 01/09 fixo. "Turmas Pagas" de mai–set ficam como a planilha. Interruptor: o mesmo `"ativa"` (em agendas-pac-real/pipeline/regras_slots_unica.json); desligado, o agendas_pgmed volta a CPS/BSB como antes.
 - Ordem de publicação: agendas-pac-real primeiro (leva o regra_slots_unica.py), depois agendas_pgmed.
 - Turmas Pagas (agendas_pgmed): o mes que sai da janela do RDS (anda 1 mes por mes) fica CONGELADO com o valor ja publicado (`congelar_pagas`). Resolvido em 01/12/2026.
+
+## Atualizacao 02/12/2026 -- separacao por unidade
+- **Sao Paulo**: continua com a regra unica (tabela sp_13 final), regra atual e todo o historico.
+- **Campinas**: regra propria, tabela `regras_agenda_cps_v3_4 final` (`regras_slots_cps.json`, `a_partir_de` 2000-01-01):
+  vale para a regra atual e para TODO o historico de CPS (RDS e planilha antiga). A regra unica deixou de valer em CPS
+  (`unidades_com_regra` = ["SP","BSB"]).
+- **Brasilia**: provisoriamente ainda na regra unica, ate o usuario enviar a regra propria.
+- Teste (so contagens): so Campinas mudou (mai/26 a abr/27); SP e Brasilia identicos ao anterior; sem negativos.
+
+## Atualizacao 02/12/2026 (2) -- Brasilia com regra propria
+`regras_slots_unica.json` > `regras_por_unidade.BSB` (substitui as tabelas de SP em Brasilia, regra atual e todo o historico):
+Endocrinologia 12, Oftalmologia 18, Psiquiatria 21 (valores da GRADE; o texto da regra cita 18/18/18 para Endo/Psiq: inconsistencia a confirmar),
+Dermatologia por modulo (M2 18, M3 12, M4 18, M5 12, M6 18, M7 18, M8 12, M9 18, M10 12, M11 18, M12 18, M13-M19 12; M1 e M20 sem regra).
+Sem regra em BSB: Neuropediatria, Nutrologia, Pediatria, Psiq. Infantil, Tricologia, Derm. Cirurgica/One (ficam com regulares do Raul / planilha).
+Teste: so Brasilia e Campinas mudam; SP identico; sem negativos.

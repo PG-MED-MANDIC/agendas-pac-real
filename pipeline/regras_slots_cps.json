@@ -1,9 +1,9 @@
 {
   "ativa": true,
   "considerar_buffer_extra": false,
-  "descricao": "REGRA TEMPORARIA de slots so para Campinas (CPS). Vale ate o Raul atualizar a view do RDS. Detalhes: REGRA_TEMPORARIA_SLOTS_CAMPINAS.md",
+  "descricao": "REGRA de slots so para Campinas (CPS), tabela regras_agenda_cps_v3_4 final (02/12/2026): vale para a regra atual e TODO o historico de CPS (RDS e planilha antiga). Vale ate o Raul atualizar a view do RDS. Detalhes: REGRA_TEMPORARIA_SLOTS_CAMPINAS.md",
   "unidade": "CPS",
-  "a_partir_de": "2026-11-23",
+  "a_partir_de": "2000-01-01",
   "clinicas": {
     "Endocrinologia": {
       "reg_dia": 18

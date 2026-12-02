@@ -41,18 +41,20 @@ def regulares(cfg: dict, unidade: str, curso: str, turma_num: int | str, modulo:
     if unidade not in cfg.get("unidades_com_regra", []):
         return None
     c = _n(curso)
+    # regra propria da unidade (ex.: BSB) substitui as tabelas gerais (SP)
+    prop = cfg.get("regras_por_unidade", {}).get(unidade, {})
     if c in cfg.get("sem_regra_cursos", []):
         return None
     if c == "dermatologia":
         mm = _RE_MOD.match(str(modulo or ""))
         if not mm:
             return None
-        d = cfg["dermatologia"]
+        d = prop.get("dermatologia", cfg["dermatologia"])
         if int(mm.group(1)) in d["sem_regra_modulos"]:
             return None
         v = d["regulares_por_modulo"].get(str(int(mm.group(1))))
         return int(v) if v is not None else None
-    tabela = cfg["clinicas"]
+    tabela = prop.get("clinicas", cfg["clinicas"])
     chave = c if c in tabela else next((k for k in tabela if c.startswith(k + " ")), None)
     if chave is None:
         return None

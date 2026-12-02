@@ -1,41 +1,32 @@
-# REGRA TEMPORÁRIA DE SLOTS — SÃO PAULO (SP)
+# REGRA DE SLOTS — SÃO PAULO (SP)
 
-> **TEMPORÁRIA. Só São Paulo.** Vale até o Raul atualizar a view `private.vw_checklist_operacional_real` (RDS).
-> Independente de Campinas e Brasília (arquivos e interruptor próprios).
+Fonte: tabela "regras-agenda-sp_13 final" (`regra-sao-paulo-capacidade/`). Implementação: `pipeline/regra_slots_unica.py` + `pipeline/regras_slots_unica.json` (interruptor `"ativa"`; SP em `unidades_com_regra`).
+**Substitui** as regras temporárias antigas de SP (24/11) e geral (30/11), que ficam intactas e só voltam se `"ativa": false`.
 
-Criada em 24/11/2026. Fonte: HTML da coordenação "Regras de Agenda · PG Med São Paulo" (cópia em `regra-sao-paulo-capacidade/regras-agenda-sp_7 (1).html`; estudo em `ESTUDO_SAO_PAULO_FORMATO_CAMPINAS.md` na mesma pasta).
+## Como funciona (valem as 3 filiais)
+- Capacidade da prática = **só pacientes regulares/dia** da tabela. Buffer e extras do Raul **nunca** entram; overbooking das tabelas não entra.
+- Vale para a **regra atual e para todo o histórico** da filial (RDS e planilha antiga `checklist-captacao.xlsx`).
+- Linha **sem regra** na tabela: RDS = regulares do Raul (sem buffer/extra); planilha antiga = fica como está.
+- Dermatologia **M1 e M20** (módulos teóricos, sem prática com paciente): sem regra, em todas as filiais.
+- Só `agendas-pac-real` e `agendas_pgmed` usam estas regras (`coord_mandic_pgmed` não).
+- Atualizado em 02/12/2026.
 
-## Ligar / desligar / voltar
-| Quero | Faço |
+## Regulares por dia
+| Curso | Pacientes/dia |
 |---|---|
-| Desligar | `pipeline/regras_slots_sp.json` -> `"ativa": false`, commit e push; rodar o Actions (grupo `agendas-pac-real,agendas_pgmed,coord_mandic_pgmed`) |
-| Data de início | `"a_partir_de"` (hoje 2026-11-23) |
-| Voltar o código | tag `backup-antes-regra-sp-20261124` ou `pipeline/transform_slots_ANTES_regra_sp.py.bak`; apagar `regra_slots_sp.py` e `regras_slots_sp.json` |
-| Quando o Raul atualizar | desligar, conferir, apagar módulo + json + este arquivo + as 3 linhas em `transform_slots._slots_do_rds` |
+| Endocrinologia | 18 |
+| Neuropediatria | 13 |
+| Nutrologia | 9 |
+| Oftalmologia | 28 |
+| Pediatria | 18 |
+| Psiquiatria | 18 (**Turma 3 = 35**, exceção só de SP) |
+| Psiquiatria Infantil | 18 |
+| Tricologia | 18 |
+| Dermatologia Cirúrgica | 21 |
+| Dermatologia One | sem regra |
 
-## A regra
-**Total = regulares novos + buffer + extras** (buffer e extras do Raul não mudam).
-- **Janela A (turma 8h–18h):** 7 horários de 60 min. **Janela B (10h–20h):** 6 horários (12h, 14h, 15h, 16h, 17h, 18h). B = turmas listadas em `turmas_janela_B_10h_20h` (inferidas pelo 1º horário na ConsultaJá); turma fora da lista (inclusive futuras) = A.
-- Clínicas (pac x horários A/B): Derm Cirúrgica 3 (21/18); Oftalmologia 4 (28/24); Pediatria 3 (21/18); Psiquiatria T2 e T5 3 (21/18), T3 5 (35/30); Psiq. Infantil 3 (18); Tricologia 3 (21/18). Fixos: Endocrinologia **só T5** 18; Neuropediatria 13; Nutrologia 9.
-- Dermatologia (turmas "Dermatologia SP Tn"): 3 pac, minutos úteis (A 420 / B 360) ÷ duração do módulo. 60 min: M2–M7, M9, M11, M13, M14, M17; 90 min: M8, M10, M15, M16, M18, M19; **45 min: M12**. M1 e M20 sem regra.
-- **Ficam como o Raul traz (decisão 24/11):** Dermatologia One, Psiquiatria T4/T6 e Endocrinologia T2/T3/T4/T6/T7/T8 (não estão no HTML), Derm M1/M20.
+## Dermatologia (regulares/dia por módulo)
+M2 36 · M3 12 · M4 36 · M5 12 · M6 36 · M7 24 · M8 12 · M9 36 · M10 12 · M11 24 · M12 24 · M13 18 · M14 12 · M15 12 · M16 12 · M17 18 · M18 12 · M19 12 · **M1 e M20 sem regra**.
 
-## Efeito (RDS de 24/11, práticas de 23/11 em diante)
-SP **8.793 -> 10.851 (+23%)**, 381 práticas ajustadas. Derm +914, Endo +18, Oftalmo +756, Psiq +319, Nutro +39, Psiq Inf +12, Tricologia +27, Neuropediatria −3, Pediatria −24.
-
-## Pendências
-- **M12 (45 min) e M16 (90 min): "a confirmar" no HTML** — aplicados como está; reconfirmar com a coordenação.
-- Turmas B inferidas pela ConsultaJá; confirmar com a coordenação, principalmente Derm T17–T24 e Cirúrgica T02.
-- Endocrinologia T2/T3/T4/T6/T7/T8: se a coordenação mandar a regra, incluir (estudo antigo previa +191).
-
-
-## Atualização 30/11/2026 — SÓ ALUNOS REGULARES (buffer e extra do Raul NÃO entram)
-
-Decisão do usuário: a capacidade de SP passa a ser somente os slots **regulares**. Não lemos mais o buffer (`buf_reais`) nem os extras do ConsultaJá (`extras_cj`) da view do Raul — vale para CPS, BSB e SP.
-
-- **Como funciona:** chave `"considerar_buffer_extra": false` no `pipeline/regras_slots_sp.json`. `total_real` = regulares pela nossa regra (sem somar buffer/extra). Linhas de SP sem regra própria passam a usar os regulares do Raul (`reg_reais`), também sem buffer/extra.
-- **Voltar ao comportamento anterior (regulares + buffer + extras):** mudar para `true` (ou apagar a chave) e rodar o Actions.
-- **Alcance:** só práticas a partir de `a_partir_de` (SP); antes disso o histórico segue como estava. Outras unidades (ex.: ONL, que não tem regra) NÃO foram alteradas.
-- **Efeito medido (RDS de 27/11, práticas de 23/11 em diante):** 8.830 -> 8.963 slots.
-- **Exemplo:** Dermatologia SP T10, M14 (26/11): 21 regulares + 3 buffer = 24 antes; agora 21.
-- Backup antes da mudança: tag `backup-antes-so-regulares-20261130`.
+## Desligar / voltar
+`"ativa": false` em `pipeline/regras_slots_unica.json`, commit, push e rodar o Actions (`agendas-pac-real,agendas_pgmed,coord_mandic_pgmed`). Tag de volta: `backup-antes-regra-unica-20261201`.
