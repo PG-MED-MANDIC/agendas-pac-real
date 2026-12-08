@@ -39,3 +39,8 @@ Endocrinologia 12, Oftalmologia 18, Psiquiatria 21 (valores da GRADE; o texto da
 Dermatologia por modulo (M2 18, M3 12, M4 18, M5 12, M6 18, M7 18, M8 12, M9 18, M10 12, M11 18, M12 18, M13-M19 12; M1 e M20 sem regra).
 Sem regra em BSB: Neuropediatria, Nutrologia, Pediatria, Psiq. Infantil, Tricologia, Derm. Cirurgica/One (ficam com regulares do Raul / planilha).
 Teste: so Brasilia e Campinas mudam; SP identico; sem negativos.
+
+
+## Ajuste 08/12/2026 (Sao Paulo)
+
+Fonte: `regra-sao-paulo-capacidade/regras-agenda-sp 08.12.html`. Psiquiatria SP T4, T5 e T6 (turmas de um dia) passam de 18 para **24 regulares/dia**, em todo o historico. Alteracao em `pipeline/regras_slots_unica.json` > `clinicas_por_unidade_e_turma.SP.psiquiatria`. Nada mais mudou (Campinas, Brasilia e demais cursos iguais). Backup: `pipeline/regras_slots_unica_ANTES_psiq_t4_t5_t6.json.bak`. LOCAL, nao publicado.
