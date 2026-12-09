@@ -392,7 +392,7 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
   </div>
   <div class="main">
     <div class="kgrid">
-      <div class="kcard r"><div class="klbl">Consultas Realizadas</div><div class="kval" id="gKR">—</div><div class="kpct" id="gKRP">—</div><div class="ksub">sobre realizados + faltas + agendados</div></div>
+      <div class="kcard r"><div class="klbl">Consultas Realizadas</div><div class="kval" id="gKR">—</div><div class="kpct" id="gKRP">—</div><div class="ksub">realizados ÷ slots ofertados (sem buffer/extra)</div></div>
       <div class="kcard f"><div class="klbl">Faltas</div><div class="kval" id="gKF">—</div><div class="kpct" id="gKFP">—</div><div class="ksub">da agenda total</div></div>
       <div class="kcard x"><div class="klbl">Cancelamentos</div><div class="kval" id="gKX">—</div><div class="kpct" id="gKXP">—</div><div class="ksub">da agenda total</div></div>
       <div class="kcard a"><div class="klbl">Agendados / Pendentes</div><div class="kval" id="gKA">—</div><div class="kpct" id="gKAP">—</div><div class="ksub">consultas futuras</div></div>
@@ -410,7 +410,7 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
         </div>
       </div>
     </div>
-    <div class="row full"><div class="card"><div class="ctitle">% Realizado, Falta e Cancelamento por Curso</div><div class="csub">Realizado = realizados ÷ (realizados + faltas + agendados, sem cancelados) &middot; Falta e Cancelado = ÷ agenda total</div><div style="position:relative;height:260px"><canvas id="gStk"></canvas></div></div></div>
+    <div class="row full"><div class="card"><div class="ctitle">% Realizado, Falta e Cancelamento por Curso</div><div class="csub">Realizado = realizados ÷ slots ofertados (sem buffer/extra, até hoje) &middot; Falta e Cancelado = ÷ agenda total</div><div style="position:relative;height:260px"><canvas id="gStk"></canvas></div></div></div>
     <div class="sec">Tendência Temporal</div>
     <div class="row full"><div class="card"><div class="ctitle">Tendência Mensal</div><div class="csub">Realizados, faltas, cancelamentos e agendamentos ao longo do tempo</div><div style="position:relative;height:260px"><canvas id="gLine"></canvas></div></div></div>
     <div class="row full"><div class="card">
@@ -425,12 +425,12 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px"><span style="font-size:12px;font-weight:600;color:var(--muted)">Ano:</span><span id="rkYears" style="display:flex;flex-wrap:wrap;gap:8px"></span></div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px"><span style="font-size:12px;font-weight:600;color:var(--muted)">Disciplinas:</span><span class="ypw"><button class="wpill" id="rkBtn" onclick="toggleRkDD(event)">Disciplinas <span id="rkCount"></span><span class="yarrow">&#9662;</span></button><div class="ydd" id="rkDD" style="min-width:240px;max-height:340px;overflow:auto"></div></span></div>
       <div style="position:relative;height:320px"><canvas id="gRkC"></canvas></div>
-      <div class="csub" id="rkTxt" style="margin:18px 0 6px">Valores por mês — disciplinas selecionadas (intensidade = volume; % = botão ativo ÷ agenda da própria disciplina no mês inteiro: realizados + faltas + agendados, sem cancelados — a vaga cancelada pode ser reocupada. Mês em andamento ainda não fechou)</div>
+      <div class="csub" id="rkTxt" style="margin:18px 0 6px">Valores por mês — disciplinas selecionadas (intensidade = volume; % = botão ativo ÷ agenda da própria disciplina no mês inteiro: Realizados ÷ slots ofertados (sem buffer/extra, até hoje); Faltas e Cancelamentos ÷ agenda. Mês em andamento ainda não fechou)</div>
       <div class="hwrap"><table class="htable" id="rkTbl"></table></div>
     </div></div>
     <div class="row full"><div class="card">
       <div class="ctitle">Comparação Ano vs Ano</div>
-      <div class="csub" id="yoyTxt">Realizados, faltas e cancelamentos por mês, comparando anos &middot; % de Realizados = realizados &divide; (realizados + faltas + agendados do mês inteiro, sem cancelados) &middot; % de Faltas e de Cancelamentos = parte de realizados + faltas + cancelamentos &middot; ponto vazado = mês em andamento (ainda não fechou)</div>
+      <div class="csub" id="yoyTxt">Realizados, faltas e cancelamentos por mês, comparando anos &middot; % de Realizados = realizados &divide; slots ofertados (sem buffer/extra, até hoje) &middot; % de Faltas e de Cancelamentos = parte de realizados + faltas + cancelamentos &middot; ponto vazado = mês em andamento (ainda não fechou)</div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px">
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <span class="ypw"><button class="wpill on" data-m="r" onclick="setYoY('r',this)">Realizados<span class="ybadge" id="yb_r"></span><span class="yarrow" title="Ver por filial" onclick="toggleYDD('r',event)">&#9662;</span></button><div class="ydd" id="ydd_r"></div></span>
@@ -446,7 +446,7 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
       <div style="position:relative;height:280px"><canvas id="gYoY"></canvas></div>
     </div></div>
     <div class="sec">Ranking por Curso</div>
-    <div class="row full"><div class="card"><div class="ctitle">Ranking por Curso</div><div class="csub">Ordenado por % de realização &middot; realização sem cancelados; falta e cancelado sobre a agenda total</div>
+    <div class="row full"><div class="card"><div class="ctitle">Ranking por Curso</div><div class="csub">Ordenado por % de realização &middot; realização sobre slots ofertados (sem buffer/extra); falta e cancelado sobre a agenda total</div>
       <table class="rtable"><colgroup><col style="width:44px"><col style="width:190px"><col style="width:110px"><col><col><col><col style="width:110px"></colgroup>
         <thead><tr><th>#</th><th>Curso</th><th>Realizados</th><th>% Realização</th><th>% Falta</th><th>% Cancelado</th><th>Desempenho</th></tr></thead>
         <tbody id="gRank"></tbody></table>
@@ -477,7 +477,7 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
       <div class="sec">Selecionar Turma</div>
       <div class="pills" id="tPills"></div>
       <div class="kgrid">
-        <div class="kcard r"><div class="klbl">Realizados</div><div class="kval" id="tKR">—</div><div class="kpct" id="tKRP">—</div><div class="ksub">sobre realizados + faltas + agendados</div></div>
+        <div class="kcard r"><div class="klbl">Realizados</div><div class="kval" id="tKR">—</div><div class="kpct" id="tKRP">—</div><div class="ksub">realizados ÷ slots ofertados (sem buffer/extra)</div></div>
         <div class="kcard f"><div class="klbl">Faltas</div><div class="kval" id="tKF">—</div><div class="kpct" id="tKFP">—</div><div class="ksub">da agenda total</div></div>
         <div class="kcard x"><div class="klbl">Cancelamentos</div><div class="kval" id="tKX">—</div><div class="kpct" id="tKXP">—</div><div class="ksub">da agenda total</div></div>
         <div class="kcard a"><div class="klbl">Agendados</div><div class="kval" id="tKA">—</div><div class="kpct" id="tKAP">—</div><div class="ksub">consultas futuras</div></div>
@@ -485,7 +485,7 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
       <div class="sec">Comparativo entre Turmas</div>
       <div class="row half">
         <div class="card"><div class="ctitle">Realizados por Turma</div><div class="csub">Volume absoluto por turma</div><div style="position:relative;height:260px"><canvas id="tBar"></canvas></div></div>
-        <div class="card"><div class="ctitle">% por Turma</div><div class="csub">Realização = ÷ (realizados + faltas + agendados, sem cancelados) &middot; Falta e Cancelamento = ÷ agenda total</div><div style="position:relative;height:260px"><canvas id="tStk"></canvas></div></div>
+        <div class="card"><div class="ctitle">% por Turma</div><div class="csub">Realização = ÷ slots ofertados (sem buffer/extra, até hoje) &middot; Falta e Cancelamento = ÷ agenda total</div><div style="position:relative;height:260px"><canvas id="tStk"></canvas></div></div>
       </div>
       <div class="sec">Tendência Temporal</div>
       <div class="row full"><div class="card"><div class="ctitle">Tendência Mensal</div><div class="csub" id="tLineSub">Evolução ao longo do tempo</div><div style="position:relative;height:260px"><canvas id="tLine"></canvas></div></div></div>
@@ -563,7 +563,7 @@ table.pl-t td.b{font-weight:700;color:var(--navy);}
   </div>
   <div class="main">
     <div class="kgrid">
-      <div class="kcard r"><div class="klbl">Total Realizados</div><div class="kval" id="rKR">—</div><div class="kpct" id="rKRP">—</div><div class="ksub">sobre realizados + faltas + agendados</div></div>
+      <div class="kcard r"><div class="klbl">Total Realizados</div><div class="kval" id="rKR">—</div><div class="kpct" id="rKRP">—</div><div class="ksub">realizados ÷ slots ofertados (sem buffer/extra)</div></div>
       <div class="kcard f"><div class="klbl">Total No-show</div><div class="kval" id="rKF">—</div><div class="kpct" id="rKFP">—</div><div class="ksub">da agenda já ocorrida</div></div>
       <div class="kcard x"><div class="klbl">Total Cancelados</div><div class="kval" id="rKX">—</div><div class="kpct" id="rKXP">—</div><div class="ksub">da agenda total</div></div>
       <div class="kcard a"><div class="klbl">Total Agendados</div><div class="kval" id="rKA">—</div><div class="kpct" id="rKAP">—</div><div class="ksub">consultas futuras</div></div>
@@ -841,8 +841,8 @@ function fm(m){var p=m.split('-'),N=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','
 function fd(iso){var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
 function hbg(v,mx){if(v===0)return'#F5F7FC';var t=Math.min(v/mx,1);return'rgb('+Math.round(245-t*219)+','+Math.round(247-t*211)+','+Math.round(252-t*163)+')';}
 function hfg(v,mx){return v/mx>0.5?'#FFFFFF':'#1A2459';}
-function badge(pr){return pr>=65?'<span class="badge ok">&#9650; Ótimo</span>':pr>=50?'<span class="badge med">&#9644; Regular</span>':'<span class="badge bad">&#9660; Atenção</span>';}
-function barRow(val,color){return'<div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:'+val+'%;background:'+color+'"></div></div><span class="bar-pct" style="color:'+color+'">'+val+'%</span></div>';}
+function badge(pr){if(pr===null||pr===undefined)return'<span style="color:#A0AEC0">—</span>';return pr>=65?'<span class="badge ok">&#9650; Ótimo</span>':pr>=50?'<span class="badge med">&#9644; Regular</span>':'<span class="badge bad">&#9660; Atenção</span>';}
+function barRow(val,color){if(val===null||val===undefined)return'<span class="bar-pct" style="color:#A0AEC0">—</span>';return'<div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:'+val+'%;background:'+color+'"></div></div><span class="bar-pct" style="color:'+color+'">'+val+'%</span></div>';}
 
 // Populate selects
 CURSOS.forEach(function(c){
@@ -1375,22 +1375,25 @@ function G(){
   var totRB=totR+totF+totA; /* base de Realizados: sem cancelamentos (vaga cancelada pode ser reocupada) */
   document.getElementById('gKR').textContent=fn(totR);document.getElementById('gKF').textContent=fn(totF);
   document.getElementById('gKX').textContent=fn(totX);document.getElementById('gKA').textContent=fn(totA);
-  document.getElementById('gKRP').textContent=pc(totR,totRB)+'% de realização';
+  var hG=hojeISO(),wG=WK.g,slG=SLR.filter(function(r){return r.d<=hG&&gMatch(r)&&(!wG||r.weekKey===wG);}),totS=0,totRS=0;
+  slG.forEach(function(r){totS+=r.s;});data.forEach(function(r){totRS+=rsOf(r,hG);});
+  document.getElementById('gKRP').textContent=nPc(pcS(totRS,totS))+' dos slots ofertados';
   document.getElementById('gKFP').textContent=pc(totF,nsBase(data))+'% de falta';
   document.getElementById('gKXP').textContent=pc(totX,totAg)+'% cancelado';
   document.getElementById('gKAP').textContent=pc(totA,totAg)+'% do total';
-  var bC={};data.forEach(function(r){if(!bC[r.c])bC[r.c]={r:0,f:0,x:0,a:0};bC[r.c].r+=r.r;bC[r.c].f+=r.f;bC[r.c].x+=r.x;bC[r.c].a+=r.a;bC[r.c].ap=(bC[r.c].ap||0)+aPas(r);});
+  var bC={};data.forEach(function(r){if(!bC[r.c])bC[r.c]={r:0,f:0,x:0,a:0,rs:0,s:0};bC[r.c].rs+=rsOf(r,hG);bC[r.c].r+=r.r;bC[r.c].f+=r.f;bC[r.c].x+=r.x;bC[r.c].a+=r.a;bC[r.c].ap=(bC[r.c].ap||0)+aPas(r);});
+  slG.forEach(function(r){if(bC[r.c])bC[r.c].s+=r.s;});
   var cursos=Object.keys(bC).sort(function(a,b){return bC[b].r-bC[a].r;});
   dc('gBar');CH['gBar']=new Chart(document.getElementById('gBar'),{type:'bar',data:{labels:cursos,datasets:[{data:cursos.map(function(c){return bC[c].r;}),backgroundColor:cursos.map(function(c){return CC[c]||'#1A2459';}),borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#718096'},grid:{color:'#F0F4FA'}}}}});
   dc('gDonut');CH['gDonut']=new Chart(document.getElementById('gDonut'),{type:'doughnut',data:{labels:['Realizado','Falta','Cancelado','Agendado'],datasets:[{data:[totR,totF,totX,totA],backgroundColor:['#1A2459','#E53E3E','#ED8936','#F5C518'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}});
-  function gRB(b){return b.r+b.f+b.a;} function gAT(b){return b.r+b.f+b.x+b.a;} function gNS(b){return b.r+b.f+(b.ap||0);} /* regra nova: Realizado sem cancelados; Falta/Cancelado sobre agenda total */
-  var sc=Object.keys(bC).sort(function(a,b){return pc(bC[b].r,gRB(bC[b]))-pc(bC[a].r,gRB(bC[a]));});
-  dc('gStk');CH['gStk']=new Chart(document.getElementById('gStk'),{type:'bar',data:{labels:sc,datasets:[{label:'Realizado %',data:sc.map(function(c){return pc(bC[c].r,gRB(bC[c]));}),backgroundColor:'#1A2459',borderRadius:4},{label:'Falta %',data:sc.map(function(c){return pc(bC[c].f,gNS(bC[c]));}),backgroundColor:'#E53E3E',borderRadius:4},{label:'Cancelado %',data:sc.map(function(c){return pc(bC[c].x,gAT(bC[c]));}),backgroundColor:'#ED8936',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:16}}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{max:100,ticks:{font:{size:10},color:'#718096',callback:function(v){return v+'%';}},grid:{color:'#F0F4FA'}}}}});
+  function gRP(b){return pcS(b.rs,b.s);} function gRB(b){return b.r+b.f+b.a;} function gAT(b){return b.r+b.f+b.x+b.a;} function gNS(b){return b.r+b.f+(b.ap||0);} /* regra nova: Realizado sem cancelados; Falta/Cancelado sobre agenda total */
+  var sc=Object.keys(bC).sort(function(a,b){var x=gRP(bC[b]),y=gRP(bC[a]);return(x===null?-1:x)-(y===null?-1:y);});
+  dc('gStk');CH['gStk']=new Chart(document.getElementById('gStk'),{type:'bar',data:{labels:sc,datasets:[{label:'Realizado %',data:sc.map(function(c){return gRP(bC[c]);}),backgroundColor:'#1A2459',borderRadius:4},{label:'Falta %',data:sc.map(function(c){return pc(bC[c].f,gNS(bC[c]));}),backgroundColor:'#E53E3E',borderRadius:4},{label:'Cancelado %',data:sc.map(function(c){return pc(bC[c].x,gAT(bC[c]));}),backgroundColor:'#ED8936',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:16}}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{max:100,ticks:{font:{size:10},color:'#718096',callback:function(v){return v+'%';}},grid:{color:'#F0F4FA'}}}}});
   // Trend: aggregate by month (ignore week for trend line)
   var fBase=fG();var bM={};fBase.forEach(function(r){if(!bM[r.m])bM[r.m]={r:0,f:0,x:0,a:0};bM[r.m].r+=r.r;bM[r.m].f+=r.f;bM[r.m].x+=r.x;bM[r.m].a+=r.a;});
   var meses=Object.keys(bM).sort();
   dc('gLine');CH['gLine']=new Chart(document.getElementById('gLine'),{type:'line',data:{labels:meses.map(fm),datasets:[{label:'Realizado',data:meses.map(function(m){return bM[m].r;}),borderColor:'#1A2459',backgroundColor:'rgba(26,36,89,.08)',borderWidth:2.5,pointRadius:3,tension:.3,fill:true},{label:'Falta',data:meses.map(function(m){return bM[m].f;}),borderColor:'#E53E3E',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.3,borderDash:[4,3]},{label:'Cancelado',data:meses.map(function(m){return bM[m].x;}),borderColor:'#ED8936',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.3,borderDash:[4,3]},{label:'Agendado',data:meses.map(function(m){return bM[m].a;}),borderColor:'#B8940A',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.3,borderDash:[2,4]}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:16}}},scales:{x:{ticks:{font:{size:9},color:'#718096',maxRotation:45},grid:{display:false}},y:{ticks:{font:{size:10},color:'#718096'},grid:{color:'#F0F4FA'}}}}});
-  var rd=Object.keys(bC).map(function(c){var b=bC[c],t=gAT(b);return{c:c,r:b.r,pr:pc(b.r,gRB(b)),pf:pc(b.f,gNS(b)),px:pc(b.x,t)};}).sort(function(a,b){return b.pr-a.pr;});
+  var rd=Object.keys(bC).map(function(c){var b=bC[c],t=gAT(b);return{c:c,r:b.r,pr:gRP(b),pf:pc(b.f,gNS(b)),px:pc(b.x,t)};}).sort(function(a,b){return(b.pr===null?-1:b.pr)-(a.pr===null?-1:a.pr);});
   var gb=document.getElementById('gRank');gb.innerHTML='';
   rd.forEach(function(d,i){var col=CC[d.c]||'#1A2459';gb.innerHTML+='<tr><td class="rnk">'+(i+1)+'</td><td><span class="tag" style="background:'+col+'22;color:'+col+'">'+d.c+'</span></td><td class="bignum">'+fn(d.r)+'</td><td>'+barRow(d.pr,'#1A2459')+'</td><td>'+barRow(d.pf,'#E53E3E')+'</td><td>'+barRow(d.px,'#ED8936')+'</td><td>'+badge(d.pr)+'</td></tr>';});
   // Heatmap axes: week selected? show weeks; else show months
@@ -1439,11 +1442,18 @@ function rkTop(n){RKC.order.forEach(function(c,i){RKC.off[c]=i>=n;});drawRkC();}
 function rkAll(on){Object.keys(RKCOLOR).forEach(function(c){RKC.off[c]=!on;});drawRkC();}
 function toggleRkDD(ev){ev.stopPropagation();var el=document.getElementById('rkDD'),open=el.classList.contains('open');closeYDD();if(!open)el.classList.add('open');}
 function aPas(r){return r.d>hojeISO()?0:r.a;} /* agendado com data ate hoje */
+/* ===== REALIZADO % = realizados / slots ofertados (so regulares, sem buffer/extra; slots ate hoje) =====
+   Numerador: realizados dos dias que tem slot cadastrado (mesma logica da aba Slots x Realizado).
+   Sem slots na base (2025, antes de mai/26, Online, cursos sem regra) = sem % (null, mostra "—"). */
+var SLK={},SLR=SLOTS.map(function(s){SLK[s.u+'|'+s.d+'|'+s.c+'|'+s.t]=1;return{u:s.u,d:s.d,m:s.d.slice(0,7),c:s.c,t:s.t,s:s.s,weekKey:getMondayKey(s.d)};});
+function rsOf(r,h){return(r.d<=h&&SLK[r.u+'|'+r.d+'|'+r.c+'|'+r.t])?r.r:0;}
+function pcS(rs,s){return s>0?Math.round(rs/s*1000)/10:null;}
+function nPc(v){return v===null||v===undefined?'—':v+'%';}
 function nsBase(rows){var t=0;rows.forEach(function(r){t+=r.r+r.f+aPas(r);});return t;} /* base do no-show: realizados+faltas+agendados ja vencidos (sem cancelados e sem futuros) */
 function hojeISO(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}
 function lastActiveMonth(byMo){var last=0;for(var mo=1;mo<=12;mo++){var v=byMo[mo];if(v&&(v.r+v.f)>0)last=mo;}return last;}
 function drawRkC(){
-  var m=RKC.m,data=fG(),by={},den={},yrs={},act={},hoje=hojeISO();
+  var m=RKC.m,data=fG(),by={},den={},yrs={},act={},hoje=hojeISO(),rsd={},sld={};
   rkTexto();
   data.forEach(function(r){
     var y=r.m.slice(0,4),mo=parseInt(r.m.slice(5,7),10);
@@ -1453,7 +1463,9 @@ function drawRkC(){
     var dn=den[r.c]||(den[r.c]={});dn[k]=(dn[k]||0)+(m==='f'?(r.d>hoje?0:r.r+r.f+r.a):(r.d>hoje?0:(r.r+r.f))+r.a+(m==='r'?0:r.x));
     var a=act[y]||(act[y]={}),am=a[mo]||(a[mo]={r:0,f:0,x:0});
     if(r.d<=hoje){am.r+=r.r;am.f+=r.f;am.x+=r.x;}
+    var rr=rsd[r.c]||(rsd[r.c]={});rr[k]=(rr[k]||0)+rsOf(r,hoje);
   });
+  SLR.forEach(function(r){if(r.d>hoje||!gMatch(r)||(WK.g&&r.weekKey!==WK.g))return;var o=sld[r.c]||(sld[r.c]={}),k=r.m.slice(0,4)+'|'+parseInt(r.m.slice(5,7),10);o[k]=(o[k]||0)+r.s;});
   var ylist=Object.keys(yrs).sort();
   if(!RKC.year||ylist.indexOf(RKC.year)<0)RKC.year=ylist[ylist.length-1];
   document.getElementById('rkYears').innerHTML=ylist.map(function(y){return '<button class="wpill'+(y===RKC.year?' on':'')+'" onclick="setRkYear(\''+y+'\')">'+y+'</button>';}).join('');
@@ -1469,7 +1481,7 @@ function drawRkC(){
   var MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'].slice(0,last||12);
   /* % = parte da disciplina (no botao ativo) dentro da agenda da propria disciplina no mes: realizados+faltas+agendados (mes inteiro, sem cancelados: a vaga cancelada pode ser reocupada) */
   function dden(c,mo){return (den[c]||{})[RKC.year+'|'+mo]||0;}
-  function dpct(c,mo){var d=dden(c,mo),v=by[c][RKC.year+'|'+mo]||0;return d?Math.round(v/d*1000)/10:0;}
+  function dpct(c,mo){if(m==='r'){var k=RKC.year+'|'+mo;return pcS((rsd[c]||{})[k]||0,(sld[c]||{})[k]||0);}var d=dden(c,mo),v=by[c][RKC.year+'|'+mo]||0;return d?Math.round(v/d*1000)/10:0;}
   var ds=cursos.filter(function(c){return !RKC.off[c];}).map(function(c){
     var arr=[];
     for(var mo=1;mo<=MN.length;mo++){var v=by[c][RKC.year+'|'+mo];arr.push(v===undefined?null:(RKC.mode==='p'?dpct(c,mo):v));}
@@ -1478,6 +1490,7 @@ function drawRkC(){
   RKC.hl=-1;
   var tbl=cursos.filter(function(c){return !RKC.off[c];});
   var hdr='<tr><th class="rh">Disciplina</th>'+MN.map(function(n){return '<th>'+n+'</th>';}).join('')+'<th>Total</th></tr>',mx=0,isP=RKC.mode==='p';
+  function ryear(c){var a=0,b=0;for(var mo=1;mo<=12;mo++){var k=RKC.year+'|'+mo;a+=(rsd[c]||{})[k]||0;b+=(sld[c]||{})[k]||0;}var v=pcS(a,b);return v===null?null:v;}
   function dyear(c){var t=0;for(var mo=1;mo<=12;mo++)t+=dden(c,mo);return t;}
   function cv(c,mo){var v=by[c][RKC.year+'|'+mo]||0;return isP?dpct(c,mo):v;}
   function ft(x){return isP?(Math.round(x*10)/10).toString().replace('.',',')+'%':fn(x);}
@@ -1485,7 +1498,7 @@ function drawRkC(){
   document.getElementById('rkTbl').innerHTML=hdr+tbl.map(function(c){
     var row='<tr><td class="rh"><span class="yd" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:'+RKCOLOR[c]+'"></span>'+c+'</td>';
     for(var mo=1;mo<=MN.length;mo++){var v=cv(c,mo);row+='<td style="background:'+hbg(v,mx||1)+';color:'+hfg(v,mx||1)+'">'+(v?ft(v):'')+'</td>';}
-    return row+'<td style="background:transparent;color:var(--navy)">'+(isP?ft(dyear(c)?by[c].tot/dyear(c)*100:0):fn(by[c].tot))+'</td></tr>';
+    return row+'<td style="background:transparent;color:var(--navy)">'+(isP?(m==='r'?nPc(ryear(c)):ft(dyear(c)?by[c].tot/dyear(c)*100:0)):fn(by[c].tot))+'</td></tr>';
   }).join('');
   dc('gRkC');
   CH['gRkC']=new Chart(document.getElementById('gRkC'),{type:'line',data:{labels:MN,datasets:ds},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:10,bottom:4}},interaction:{mode:'nearest',axis:'xy',intersect:false},onHover:function(evt,els,chart){var i=els&&els.length?els[0].datasetIndex:-1;if(i===RKC.hl)return;RKC.hl=i;chart.data.datasets.forEach(function(d,k){var col=RKCOLOR[d.label];d.borderColor=(i<0||k===i)?col:col+'33';d.backgroundColor=d.borderColor;d.borderWidth=(k===i)?4:(i<0?2.5:1.5);d.order=(k===i)?0:1;});chart.update('none');},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var v=ctx.parsed.y;return ctx.dataset.label+': '+(v===null||v===undefined?'—':(RKC.mode==='p'?v+'%':fn(v))+(emAndamento(RKC.year,ctx.dataIndex+1)?'  ·  ⏳ mês em andamento':''));}}}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{beginAtZero:true,ticks:{font:{size:10},color:'#718096',callback:function(v){return RKC.mode==='p'?v+'%':v;}},grid:{color:'#F0F4FA'}}}}});
@@ -1533,7 +1546,7 @@ function yoyBase(){
 /* Mes em andamento (mes de hoje, no ano corrente): ponto vazado + ultimo trecho tracejado */
 /* Texto explicativo dos cards: muda conforme o botao (Realizados/Faltas/Cancelamentos) e o modo (Valores/%) */
 var TXT_V={r:'Realizados = consultas concluídas (status Compareceu ou Atendido) com data até hoje',f:'Faltas = pacientes que faltaram (status Faltou) com data até hoje',x:'Cancelamentos = consultas canceladas (status Cancelado) no mês inteiro, inclusive datas futuras'};
-var TXT_P={r:'% de Realizados = realizados ÷ agenda do mês sem cancelados (realizados + faltas + agendados do mês inteiro)',f:'% de Faltas (no-show) = faltas ÷ agenda que já aconteceu até hoje (realizados + faltas + agendados com data até hoje); cancelamentos e agendamentos futuros ficam de fora',x:'% de Cancelamentos = cancelados ÷ agenda total do mês (realizados + faltas + cancelados + agendados do mês inteiro)'};
+var TXT_P={r:'% de Realizados = realizados ÷ slots ofertados (só vagas regulares, sem buffer e extra; slots até hoje). Sem slots cadastrados (2025, antes de mai/26, Online) não há %',f:'% de Faltas (no-show) = faltas ÷ agenda que já aconteceu até hoje (realizados + faltas + agendados com data até hoje); cancelamentos e agendamentos futuros ficam de fora',x:'% de Cancelamentos = cancelados ÷ agenda total do mês (realizados + faltas + cancelados + agendados do mês inteiro)'};
 var TXT_YOY_P=TXT_P,TXT_RK_P=TXT_P;
 function yoyTexto(filMode){
   var ms=filMode?['r','f','x'].filter(function(k){return YOY.sel[k].length;}):[YOY.metric==='a'?'r':YOY.metric];
@@ -1561,9 +1574,9 @@ function drawYoY(){
   document.querySelectorAll('#yb_r,#yb_f,#yb_x').forEach(function(b){var p=b.closest('.wpill');if(p)p.classList.toggle('on',filMode?YOY.sel[p.dataset.m].length>0:p.dataset.m===YOY.metric);});
   var pa=document.querySelector('.wpill[data-m="a"]');if(pa)pa.classList.toggle('on',!filMode&&YOY.metric==='a');
   var bar=document.getElementById('yoyYearBar');
-  /* Realizado: realizados / (realizados + faltas + agendados do mes inteiro), sem cancelados.
+  /* Realizado: realizados / slots ofertados (regulares, sem buffer/extra, slots ate hoje); sem slots = sem %.
      Faltas e Cancelamentos: / agenda total do mes (realizados + faltas + cancelamentos + agendados). */
-  function pct(v,metric){var den=metric==='r'?v.r+v.f+v.a:(metric==='f'?v.r+v.f+(v.ap||0):v.r+v.f+v.x+v.a);return den?Math.round(v[metric]/den*1000)/10:null;}
+  function pct(v,metric){if(metric==='r')return pcS(v.rs,v.s);var den=metric==='f'?v.r+v.f+(v.ap||0):v.r+v.f+v.x+v.a;return den?Math.round(v[metric]/den*1000)/10:null;}
   if(!filMode){
     bar.style.display='none';
     var data=fG();
@@ -1571,9 +1584,10 @@ function drawYoY(){
     data.forEach(function(r){
       var y=r.m.slice(0,4),mo=parseInt(r.m.slice(5,7),10);
       if(!byYM[y])byYM[y]={};
-      if(!byYM[y][mo])byYM[y][mo]={r:0,f:0,x:0,a:0,ap:0};
-      var fut=r.d>hojeY0;if(!fut){byYM[y][mo].r+=r.r;byYM[y][mo].f+=r.f;}byYM[y][mo].x+=r.x;byYM[y][mo].a+=r.a;if(!fut)byYM[y][mo].ap+=r.a;
+      if(!byYM[y][mo])byYM[y][mo]={r:0,f:0,x:0,a:0,ap:0,rs:0,s:0};
+      var fut=r.d>hojeY0;if(!fut){byYM[y][mo].r+=r.r;byYM[y][mo].f+=r.f;byYM[y][mo].rs+=rsOf(r,hojeY0);}byYM[y][mo].x+=r.x;byYM[y][mo].a+=r.a;if(!fut)byYM[y][mo].ap+=r.a;
     });
+    SLR.forEach(function(r){if(r.d>hojeY0||!gMatch(r)||(WK.g&&r.weekKey!==WK.g))return;var o=(byYM[r.m.slice(0,4)]||{})[parseInt(r.m.slice(5,7),10)];if(o)o.s+=r.s;});
     var years=Object.keys(byYM).sort();
     var metric=YOY.metric;
     var actY={},hojeY=hojeISO();
@@ -1599,10 +1613,11 @@ function drawYoY(){
       yrs[y]=1;
       var o=byU[r.u]||(byU[r.u]={});
       var k=y+'|'+mo;
-      if(!o[k])o[k]={r:0,f:0,x:0,a:0,ap:0};
-      if(r.d<=hojeF){o[k].r+=r.r;o[k].f+=r.f;}o[k].x+=r.x;o[k].a+=r.a;if(r.d<=hojeF)o[k].ap+=r.a;
+      if(!o[k])o[k]={r:0,f:0,x:0,a:0,ap:0,rs:0,s:0};
+      if(r.d<=hojeF){o[k].r+=r.r;o[k].f+=r.f;o[k].rs+=rsOf(r,hojeF);}o[k].x+=r.x;o[k].a+=r.a;if(r.d<=hojeF)o[k].ap+=r.a;
       if(r.d<=hojeF){var ty=tot[y]||(tot[y]={}),t=ty[mo]||(ty[mo]={r:0,f:0,x:0});t.r+=r.r;t.f+=r.f;t.x+=r.x;}
     });
+    SLR.forEach(function(r){if(r.d>hojeF||!gMatch(r,true)||(WK.g&&r.weekKey!==WK.g))return;var o=(byU[r.u]||{})[r.m.slice(0,4)+'|'+parseInt(r.m.slice(5,7),10)];if(o)o.s+=r.s;});
     var ylist=Object.keys(yrs).sort();
     YOY.years=(YOY.years||[]).filter(function(y){return ylist.indexOf(y)>=0;});
     if(!YOY.years.length)YOY.years=[ylist[ylist.length-1]];
@@ -1689,24 +1704,27 @@ function resetT(){['tU','tC','tM','tS','tE'].forEach(function(id){document.getEl
 function TF(){selT='all';var c=document.getElementById('tC').value;if(c){document.getElementById('tSec').style.display='block';document.getElementById('tEmpty').style.display='none';buildPills(c);T();}else{document.getElementById('tSec').style.display='none';document.getElementById('tEmpty').style.display='block';}}
 function buildPills(c){var ts=TBC[c]||[],w=document.getElementById('tPills');w.innerHTML='<button class="pill all on" onclick="sp(\'all\',this)">Todas</button>';ts.forEach(function(t){w.innerHTML+='<button class="pill" onclick="sp(\''+t+'\',this)">Turma '+t+'</button>';});}
 function sp(t,btn){selT=t;document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');T();}
-function fT(inclT){var u=document.getElementById('tU').value,c=document.getElementById('tC').value,s=document.getElementById('tS').value,e=document.getElementById('tE').value,w=WK.t;return RAW.filter(function(r){return(!u||r.u===u)&&(!c||r.c===c)&&(!s||r.m>=s)&&(!e||r.m<=e)&&(!inclT||selT==='all'||r.t===selT)&&(!w||r.weekKey===w);});}
+function tMatchSl(r,inclT){var u=document.getElementById('tU').value,c=document.getElementById('tC').value,s=document.getElementById('tS').value,e=document.getElementById('tE').value,w=WK.t;return(!u||r.u===u)&&(!c||r.c===c)&&(!s||r.m>=s)&&(!e||r.m<=e)&&(!inclT||selT==='all'||r.t===selT)&&(!w||r.weekKey===w);}
+function fT(inclT){return RAW.filter(function(r){return tMatchSl(r,inclT);});}
 function T(){
   var c=document.getElementById('tC').value;if(!c)return;
   var dSel=fT(true),dAll=fT(false);
   var totR=0,totF=0,totX=0,totA=0;dSel.forEach(function(r){totR+=r.r;totF+=r.f;totX+=r.x;totA+=r.a;});var totAg=totR+totF+totX+totA,totRB=totR+totF+totA; /* regra nova: Realizado sem cancelados; demais sobre agenda total */
   document.getElementById('tKR').textContent=fn(totR);document.getElementById('tKF').textContent=fn(totF);document.getElementById('tKX').textContent=fn(totX);document.getElementById('tKA').textContent=fn(totA);
-  document.getElementById('tKRP').textContent=pc(totR,totRB)+'% de realização';document.getElementById('tKFP').textContent=pc(totF,nsBase(dSel))+'% de falta';document.getElementById('tKXP').textContent=pc(totX,totAg)+'% cancelado';document.getElementById('tKAP').textContent=pc(totA,totAg)+'% do total';
-  var bT={};dAll.forEach(function(r){if(!bT[r.t])bT[r.t]={r:0,f:0,x:0,a:0};bT[r.t].r+=r.r;bT[r.t].f+=r.f;bT[r.t].x+=r.x;bT[r.t].a+=r.a;bT[r.t].ap=(bT[r.t].ap||0)+aPas(r);});
+  var hT=hojeISO(),totST=0,totRST=0;SLR.forEach(function(r){if(r.d<=hT&&tMatchSl(r,true))totST+=r.s;});dSel.forEach(function(r){totRST+=rsOf(r,hT);});
+  document.getElementById('tKRP').textContent=nPc(pcS(totRST,totST))+' dos slots ofertados';document.getElementById('tKFP').textContent=pc(totF,nsBase(dSel))+'% de falta';document.getElementById('tKXP').textContent=pc(totX,totAg)+'% cancelado';document.getElementById('tKAP').textContent=pc(totA,totAg)+'% do total';
+  var bT={};dAll.forEach(function(r){if(!bT[r.t])bT[r.t]={r:0,f:0,x:0,a:0,rs:0,s:0};bT[r.t].rs+=rsOf(r,hT);bT[r.t].r+=r.r;bT[r.t].f+=r.f;bT[r.t].x+=r.x;bT[r.t].a+=r.a;bT[r.t].ap=(bT[r.t].ap||0)+aPas(r);});
+  SLR.forEach(function(r){if(r.d<=hT&&tMatchSl(r,false)&&bT[r.t])bT[r.t].s+=r.s;});
   var turmas=Object.keys(bT).sort(function(a,b){return+a-+b;});
   var tCols=turmas.map(function(_,i){return TP[i%TP.length];});
   var bgC=turmas.map(function(t,i){return(selT==='all'||t===selT)?tCols[i]:tCols[i]+'55';});
   dc('tBar');CH['tBar']=new Chart(document.getElementById('tBar'),{type:'bar',data:{labels:turmas.map(function(t){return'Turma '+t;}),datasets:[{data:turmas.map(function(t){return bT[t].r;}),backgroundColor:bgC,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#718096'},grid:{color:'#F0F4FA'}}}}});
-  dc('tStk');CH['tStk']=new Chart(document.getElementById('tStk'),{type:'bar',data:{labels:turmas.map(function(t){return'Turma '+t;}),datasets:[{label:'Realizado %',data:turmas.map(function(t){var b=bT[t];return pc(b.r,b.r+b.f+b.a);}),backgroundColor:'#1A2459',borderRadius:4},{label:'Falta %',data:turmas.map(function(t){var b=bT[t];return pc(b.f,b.r+b.f+(b.ap||0));}),backgroundColor:'#E53E3E',borderRadius:4},{label:'Cancelado %',data:turmas.map(function(t){var b=bT[t];return pc(b.x,b.r+b.f+b.x+b.a);}),backgroundColor:'#ED8936',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:12}}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{max:100,ticks:{font:{size:10},color:'#718096',callback:function(v){return v+'%';}},grid:{color:'#F0F4FA'}}}}});
+  dc('tStk');CH['tStk']=new Chart(document.getElementById('tStk'),{type:'bar',data:{labels:turmas.map(function(t){return'Turma '+t;}),datasets:[{label:'Realizado %',data:turmas.map(function(t){var b=bT[t];return pcS(b.rs,b.s);}),backgroundColor:'#1A2459',borderRadius:4},{label:'Falta %',data:turmas.map(function(t){var b=bT[t];return pc(b.f,b.r+b.f+(b.ap||0));}),backgroundColor:'#E53E3E',borderRadius:4},{label:'Cancelado %',data:turmas.map(function(t){var b=bT[t];return pc(b.x,b.r+b.f+b.x+b.a);}),backgroundColor:'#ED8936',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:12}}},scales:{x:{ticks:{font:{size:10},color:'#718096'},grid:{display:false}},y:{max:100,ticks:{font:{size:10},color:'#718096',callback:function(v){return v+'%';}},grid:{color:'#F0F4FA'}}}}});
   var bM={};dSel.forEach(function(r){if(!bM[r.m])bM[r.m]={r:0,f:0,x:0,a:0};bM[r.m].r+=r.r;bM[r.m].f+=r.f;bM[r.m].x+=r.x;bM[r.m].a+=r.a;});
   var meses=Object.keys(bM).sort();
   document.getElementById('tLineSub').textContent=selT==='all'?c+' — todas as turmas':c+' · Turma '+selT;
   dc('tLine');CH['tLine']=new Chart(document.getElementById('tLine'),{type:'line',data:{labels:meses.map(fm),datasets:[{label:'Realizado',data:meses.map(function(m){return bM[m].r;}),borderColor:'#1A2459',backgroundColor:'rgba(26,36,89,.08)',borderWidth:2.5,pointRadius:3,tension:.3,fill:true},{label:'Falta',data:meses.map(function(m){return bM[m].f;}),borderColor:'#E53E3E',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.3,borderDash:[4,3]},{label:'Cancelado',data:meses.map(function(m){return bM[m].x;}),borderColor:'#ED8936',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.3,borderDash:[4,3]},{label:'Agendado',data:meses.map(function(m){return bM[m].a;}),borderColor:'#B8940A',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.3,borderDash:[2,4]}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:16}}},scales:{x:{ticks:{font:{size:9},color:'#718096',maxRotation:45},grid:{display:false}},y:{ticks:{font:{size:10},color:'#718096'},grid:{color:'#F0F4FA'}}}}});
-  var rd=turmas.map(function(t,i){var b=bT[t],tot=b.r+b.f+b.x+b.a;return{t:t,r:b.r,pr:pc(b.r,b.r+b.f+b.a),pf:pc(b.f,b.r+b.f+(b.ap||0)),px:pc(b.x,tot),col:tCols[i]};}).sort(function(a,b){return b.pr-a.pr;});
+  var rd=turmas.map(function(t,i){var b=bT[t],tot=b.r+b.f+b.x+b.a;return{t:t,r:b.r,pr:pcS(b.rs,b.s),pf:pc(b.f,b.r+b.f+(b.ap||0)),px:pc(b.x,tot),col:tCols[i]};}).sort(function(a,b){return(b.pr===null?-1:b.pr)-(a.pr===null?-1:a.pr);});
   var tb=document.getElementById('tRank');tb.innerHTML='';
   rd.forEach(function(d,i){var isSel=selT!=='all'&&d.t===selT;tb.innerHTML+='<tr style="'+(isSel?'background:#F0F4FF;':'')+'cursor:pointer" onclick="clickRankT(\''+d.t+'\')"><td class="rnk">'+(i+1)+'</td><td><span class="tag" style="background:'+d.col+'22;color:'+d.col+'">Turma '+d.t+'</span></td><td class="bignum">'+fn(d.r)+'</td><td>'+barRow(d.pr,'#1A2459')+'</td><td>'+barRow(d.pf,'#E53E3E')+'</td><td>'+barRow(d.px,'#ED8936')+'</td><td>'+badge(d.pr)+'</td></tr>';});
   var hD={};dAll.forEach(function(r){if(!hD[r.t])hD[r.t]={};if(!hD[r.t][r.m])hD[r.t][r.m]=0;hD[r.t][r.m]+=r.r;});
@@ -1721,7 +1739,8 @@ function clickRankT(t){selT=t;document.querySelectorAll('.pill').forEach(functio
 var rGroup='curso';
 function setRGroup(g,btn){rGroup=g;document.querySelectorAll('.toggle-btn').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');R();}
 function resetR(){['rU','rM','rS','rE'].forEach(function(id){document.getElementById(id).value='';});WK.r='';document.getElementById('weekBarR').classList.remove('show');R();}
-function fR(){var u=document.getElementById('rU').value,s=document.getElementById('rS').value,e=document.getElementById('rE').value,w=WK.r;return RAW.filter(function(r){return(!u||r.u===u)&&(!s||r.m>=s)&&(!e||r.m<=e)&&(!w||r.weekKey===w);});}
+function rMatchSl(r){var u=document.getElementById('rU').value,s=document.getElementById('rS').value,e=document.getElementById('rE').value,w=WK.r;return(!u||r.u===u)&&(!s||r.m>=s)&&(!e||r.m<=e)&&(!w||r.weekKey===w);}
+function fR(){return RAW.filter(rMatchSl);}
 function mkRkRows(items,valKey,pctKey,pctColor,maxVal){
   var html='';
   items.forEach(function(d,i){
@@ -1729,7 +1748,7 @@ function mkRkRows(items,valKey,pctKey,pctColor,maxVal){
     var name=rGroup==='turma'?d.curso+' · T'+d.turma:d.curso;
     var sub=rGroup==='turma'?'Turma '+d.turma:'';
     var barW=maxVal>0?Math.round(d[valKey]/maxVal*100):0;
-    html+='<div class="rk-row"><div class="rk-pos">'+(i+1)+'</div><div class="rk-name"><div class="rk-label" title="'+name+'">'+name+'</div>'+(sub?'<div class="rk-sublabel">'+sub+'</div>':'')+'</div><div class="rk-bar-col"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:'+barW+'%;background:'+col+'"></div></div></div></div><div class="rk-val" style="color:'+col+'">'+fn(d[valKey])+'</div><div class="rk-pct-badge" style="color:'+pctColor+'">'+d[pctKey]+'%</div></div>';
+    html+='<div class="rk-row"><div class="rk-pos">'+(i+1)+'</div><div class="rk-name"><div class="rk-label" title="'+name+'">'+name+'</div>'+(sub?'<div class="rk-sublabel">'+sub+'</div>':'')+'</div><div class="rk-bar-col"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:'+barW+'%;background:'+col+'"></div></div></div></div><div class="rk-val" style="color:'+col+'">'+fn(d[valKey])+'</div><div class="rk-pct-badge" style="color:'+pctColor+'">'+nPc(d[pctKey])+'</div></div>';
   });
   return html;
 }
@@ -1740,13 +1759,16 @@ function R(){
   var totAg=totR+totF+totX+totA,totRB=totR+totF+totA; /* regra nova: Realizado sem cancelados; demais sobre agenda total */
   document.getElementById('rKR').textContent=fn(totR);document.getElementById('rKF').textContent=fn(totF);
   document.getElementById('rKX').textContent=fn(totX);document.getElementById('rKA').textContent=fn(totA);
-  document.getElementById('rKRP').textContent=pc(totR,totRB)+'% de realização';
+  var hR=hojeISO(),slR=SLR.filter(function(r){return r.d<=hR&&rMatchSl(r);}),totSR=0,totRSR=0;
+  slR.forEach(function(r){totSR+=r.s;});data.forEach(function(r){totRSR+=rsOf(r,hR);});
+  document.getElementById('rKRP').textContent=nPc(pcS(totRSR,totSR))+' dos slots ofertados';
   document.getElementById('rKFP').textContent=pc(totF,nsBase(data))+'% no-show';
   document.getElementById('rKXP').textContent=pc(totX,totAg)+'% cancelado';
   document.getElementById('rKAP').textContent=pc(totA,totAg)+'% do total';
   var agg={};
-  data.forEach(function(r){var key=rGroup==='turma'?r.c+'||'+r.t:r.c;if(!agg[key])agg[key]={curso:r.c,turma:r.t,r:0,f:0,x:0,a:0,ap:0};agg[key].r+=r.r;agg[key].f+=r.f;agg[key].x+=r.x;agg[key].a+=r.a;agg[key].ap+=aPas(r);});
-  var rows=Object.values(agg).map(function(d){var tot=d.r+d.f+d.x+d.a;return{curso:d.curso,turma:d.turma,r:d.r,f:d.f,x:d.x,a:d.a,tot:tot,pr:pc(d.r,d.r+d.f+d.a),pf:pc(d.f,d.r+d.f+d.ap),px:pc(d.x,tot),pa:pc(d.a,tot)};});
+  data.forEach(function(r){var key=rGroup==='turma'?r.c+'||'+r.t:r.c;if(!agg[key])agg[key]={curso:r.c,turma:r.t,r:0,f:0,x:0,a:0,ap:0,rs:0,s:0};agg[key].rs+=rsOf(r,hR);agg[key].r+=r.r;agg[key].f+=r.f;agg[key].x+=r.x;agg[key].a+=r.a;agg[key].ap+=aPas(r);});
+  slR.forEach(function(r){var k=rGroup==='turma'?r.c+'||'+r.t:r.c;if(agg[k])agg[k].s+=r.s;});
+  var rows=Object.values(agg).map(function(d){var tot=d.r+d.f+d.x+d.a;return{curso:d.curso,turma:d.turma,r:d.r,f:d.f,x:d.x,a:d.a,tot:tot,pr:pcS(d.rs,d.s),pf:pc(d.f,d.r+d.f+d.ap),px:pc(d.x,tot),pa:pc(d.a,tot)};});
   var maxR=Math.max.apply(null,rows.map(function(d){return d.r;}).concat([1]));
   var maxF=Math.max.apply(null,rows.map(function(d){return d.f;}).concat([1]));
   var maxX=Math.max.apply(null,rows.map(function(d){return d.x;}).concat([1]));
@@ -1762,13 +1784,13 @@ function R(){
   renderFullTable(rows);
 }
 function renderFullTable(rows){
-  var sorted=[].concat(rows).sort(function(a,b){return rSortDir*(b[rSortCol]-a[rSortCol]);});
+  var sorted=[].concat(rows).sort(function(a,b){var x=b[rSortCol],y=a[rSortCol];return rSortDir*((x===null?-1:x)-(y===null?-1:y));});
   var cols=[{key:'curso',label:'Curso',w:'160px'},{key:'turma',label:'Turma',w:'70px',hide:rGroup!=='turma'},{key:'r',label:'Realizados',w:'100px'},{key:'pr',label:'% Real.',w:'80px'},{key:'f',label:'No-show',w:'90px'},{key:'pf',label:'% No-show',w:'90px'},{key:'x',label:'Cancelados',w:'100px'},{key:'px',label:'% Cancel.',w:'90px'},{key:'a',label:'Agendados',w:'100px'},{key:'pa',label:'% Agend.',w:'90px'}].filter(function(c){return!c.hide;});
   var head='<tr>';
   cols.forEach(function(c){var cls=rSortCol===c.key?(rSortDir===-1?'sort-desc':'sort-asc'):'';head+='<th class="'+cls+'" style="width:'+c.w+'" onclick="sortR(\''+c.key+'\')">'+c.label+'</th>';});
   head+='</tr>';document.getElementById('rFullHead').innerHTML=head;
   var body='';
-  sorted.forEach(function(d,i){var col=CC[d.curso]||'#1A2459';var bg=i%2===0?'':'background:#FAFBFF;';body+='<tr style="'+bg+'">';cols.forEach(function(c){if(c.key==='curso')body+='<td><span class="tag" style="background:'+col+'22;color:'+col+'">'+d.curso+'</span></td>';else if(c.key==='turma')body+='<td style="color:var(--muted);font-weight:600">'+d.turma+'</td>';else if(c.key==='pr')body+='<td style="color:#38A169;font-weight:700">'+d.pr+'%</td>';else if(c.key==='pf')body+='<td style="color:#E53E3E;font-weight:600">'+d.pf+'%</td>';else if(c.key==='px')body+='<td style="color:#ED8936;font-weight:600">'+d.px+'%</td>';else if(c.key==='pa')body+='<td style="color:#B8940A;font-weight:600">'+d.pa+'%</td>';else body+='<td class="bignum" style="font-size:13px">'+fn(d[c.key])+'</td>';});body+='</tr>';});
+  sorted.forEach(function(d,i){var col=CC[d.curso]||'#1A2459';var bg=i%2===0?'':'background:#FAFBFF;';body+='<tr style="'+bg+'">';cols.forEach(function(c){if(c.key==='curso')body+='<td><span class="tag" style="background:'+col+'22;color:'+col+'">'+d.curso+'</span></td>';else if(c.key==='turma')body+='<td style="color:var(--muted);font-weight:600">'+d.turma+'</td>';else if(c.key==='pr')body+='<td style="color:#38A169;font-weight:700">'+nPc(d.pr)+'</td>';else if(c.key==='pf')body+='<td style="color:#E53E3E;font-weight:600">'+d.pf+'%</td>';else if(c.key==='px')body+='<td style="color:#ED8936;font-weight:600">'+d.px+'%</td>';else if(c.key==='pa')body+='<td style="color:#B8940A;font-weight:600">'+d.pa+'%</td>';else body+='<td class="bignum" style="font-size:13px">'+fn(d[c.key])+'</td>';});body+='</tr>';});
   document.getElementById('rFullBody').innerHTML=body;
 }
 function sortR(col){if(rSortCol===col)rSortDir*=-1;else{rSortCol=col;rSortDir=-1;}R();}
