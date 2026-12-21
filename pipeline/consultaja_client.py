@@ -94,6 +94,14 @@ def _parse_agenda_name(name: str) -> tuple[str, str, str]:
     curso = name[: m.start()].strip()
     unidade = name[m.end():].strip()
 
+    # Agenda com a sigla ANTES do T (ex.: "Neuropediatria SP T1"): sem isso a sigla
+    # vira parte do Curso e a Unidade fica vazia (turma some do dashboard).
+    if not unidade:
+        mc = re.search(r"\s+(CPS|SP|BSB)$", curso, re.IGNORECASE)
+        if mc:
+            unidade = mc.group(1)
+            curso = curso[: mc.start()].strip()
+
     unidade = UNIDADE_MAP.get(unidade.upper(), UNIDADE_MAP.get(unidade, unidade))
     curso = CURSO_MAP.get(curso.upper(), curso)
 
